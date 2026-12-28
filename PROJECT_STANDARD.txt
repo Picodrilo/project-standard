@@ -2,7 +2,9 @@ PROJECT STANDARD
 
 Pico's reference for every project. Claude reads it before doing any project work.
 
-Version: 1.16, 2026-12-28
+Version: 2.0, 2026-12-28
+
+License: MIT, https://opensource.org/license/mit. Copyright (c) 2026 Pico.
 
 0. DO NOT OVERTHINK
 
@@ -15,8 +17,9 @@ Version: 1.16, 2026-12-28
 - A project's own CLAUDE.md may add rules, but not remove these.
 - If this standard and the global CLAUDE.md conflict, this standard wins. For any other conflict, Claude stops and asks Pico.
 - PROJECT_STANDARD.md is the master. PROJECT_STANDARD.txt is a plain-text copy, updated at the same time.
+- Each version is a commit in https://github.com/Picodrilo/project-standard, where older versions can be read.
 - Only Pico approves changes to this standard.
-- A project keeps its starting version unless Pico approves updating.
+- A project names its starting version in its CLAUDE.md, and keeps it unless Pico approves updating.
 - Only Pico grants exceptions. Record them in DECISIONS.md.
 
 2. THE MAIN RULE
@@ -48,11 +51,10 @@ If Pico provides a detailed document with the project's information, it replaces
 
 - Claude writes CONTEXT.md from that document, and names it as the origin.
 - Claude does not fill gaps with guesses. What is missing or unclear is asked in step 4.
+- If the document does not say what sets the project apart, research only that point.
 - RESEARCH.md is added only if there is research.
 
 In every task
-
-To avoid guesses and unnecessary work, from the start of the project:
 
 1. Context: name the project, the files that matter and what must not change.
 2. Verify first: read the files before acting. If something is unclear or the files do not support it, ask Pico instead of guessing.
@@ -67,9 +69,7 @@ After every advance
 1. Save: update LOG.md, START_HERE.md if it exists, and only the documents that changed.
 2. Record everything pending, including open questions.
 3. Commit. Push only with Pico's approval.
-4. Suggest /clear to Pico, and say how to resume.
-
-Never suggest /clear before everything is saved.
+4. Only when everything is saved, suggest /clear and say how to resume.
 
 Phases and closing
 
@@ -80,7 +80,7 @@ Phases and closing
 Independent evaluation
 
 - It is done in a new session or by a person, never by whoever wrote or corrected the documents.
-- The evaluator acts as in a company's hiring process for a senior engineer, and is not afraid to fail the work.
+- The evaluator is as strict as in hiring a senior engineer.
 - Before Beta 1, it evaluates only the documents: whether they are clear, complete, consistent and possible to build. Missing code, test results, user feedback or proof on real devices is never a finding. It may check that the plan says how and when each one will be obtained.
 - A gap counts only if it affects building, testing or deciding.
 - A finding is serious only if it prevents building, testing or meeting the purpose. All others are medium or minor, and do not block approval.
@@ -93,8 +93,8 @@ Independent evaluation
 Location
 
 - Every project has a docs/ folder. All documentation is stored there, except README.md, which stays in the project's main folder.
-- CLAUDE.md and LICENSE also stay in the main folder, because Claude Code and GitHub look for them there.
-- CLAUDE.md points to docs/START_HERE.md.
+- CLAUDE.md and, if there is one, LICENSE also stay in the main folder.
+- CLAUDE.md points to docs/START_HERE.md, or to docs/LOG.md in the short version.
 
 Required before approval
 
@@ -130,8 +130,9 @@ It contains:
 Short version for small projects
 
 - A project is small if it has one main function, is not published and stores no personal data. Claude proposes it at the idea step, and Pico decides.
-- It requires only CONTEXT.md, PLAN.md, DECISIONS.md and LOG.md. RESEARCH.md is added only if there is research.
+- It requires only CLAUDE.md, CONTEXT.md, PLAN.md, DECISIONS.md and LOG.md. RESEARCH.md is added only if there is research.
 - PLAN.md keeps every part of section 5, in one or two lines each. The status and next step go at the top of LOG.md.
+- Tests and the code review are recorded in LOG.md, without TESTS.md or CODE_REVIEW.md.
 - The independent evaluation is optional. Both permissions in section 2 still apply.
 - If the project stops being small, the missing documents are added before continuing.
 
@@ -143,7 +144,7 @@ PLAN.md names the phase in which each one is created.
 - TESTS.md, from the first test: how to run the tests, what they cover and a record of the tests done. Each record has its date, what was tested, how (automatic or by hand, and on which device) and the result, including failures.
 - CODE_REVIEW.md, after Beta 1 works: date, code reviewed, and each finding with its file and line, severity and status. The review is done in a new session or by a person, never by whoever wrote the code.
 - Operations, when it is published: deployment, monitoring and troubleshooting.
-- LICENSE, before the first public push.
+- LICENSE, only for acquired licenses. If a free license is used, state its name and source in README.md, or in PLAN.md in the short version.
 - Third-party notices, when it uses other people's work.
 - CHANGELOG.md, from the first version: notable changes.
 
@@ -160,7 +161,6 @@ Format of LOG.md
 - PLAN.md has 1,500 words or fewer.
 - Each point's statement has 10 words or fewer.
 - Add details below a point only when needed.
-- Review each point: make it simple and surgically direct.
 
 It contains:
 
@@ -181,13 +181,7 @@ Example of an objective:
 
 6. RESEARCH
 
-Each entry in RESEARCH.md contains:
-
-1. Date and question.
-2. Findings, in short sentences.
-3. A source with its link for each fact.
-4. What could not be verified.
-5. Conclusion.
+Each entry in RESEARCH.md has: date and question, short findings, a linked source for each fact, what could not be verified, and conclusion.
 
 Never present a guess as a fact.
 
@@ -204,7 +198,6 @@ Never present a guess as a fact.
 
 - Documentation, code, comments and commits in English. Chat with Pico in Spanish.
 - Simple, short and surgically direct. One idea per sentence.
-- Few functions, few files and few dependencies.
 - Use clear names. Comment only what the code does not explain by itself.
 - Dates as YYYY-MM-DD.
 
@@ -224,9 +217,8 @@ Visual style
 
 This comes much later: after Beta 1 works. Until then, use a simple and neutral look.
 
-- Take inspiration from existing projects, and list them as sources in RESEARCH.md.
+- Take inspiration from existing projects without copying, and list them in RESEARCH.md.
 - Suggest 2 or 3 visual options that Pico can see and compare, with a recommendation.
-- Take inspiration without copying.
 - Pico chooses. Then record the aesthetic rules in PLAN.md, each with its Why.
 
 Graphics
@@ -273,6 +265,7 @@ List every library in PLAN.md, and update the list when one is added or removed:
 - One commit per change, with a clear message.
 - New GitHub repositories are public from the start. They are created and pushed only with Pico's approval.
 - The first push is made when Pico approves the initial documentation, never before.
+- Work on main until Beta 1 is done. After that, use one branch per feature or fix.
 - Ask Pico before merging into main or creating a version tag.
 
 12. FIXING ERRORS
@@ -301,8 +294,10 @@ Then:
 13. LIMITS
 
 - Nothing is installed without asking.
-- Passwords, keys and private data are never committed.
-- Original files are never modified. Work on copies.
+- Passwords, keys and private data are never committed. Create .gitignore before the first commit.
+- Check the libraries for known vulnerabilities before publishing.
+- If personal data is stored, PLAN.md says what, where and how it is deleted.
+- Original files that Pico provides are never modified. Work on copies.
 - No AI-generated art. Follow "Graphics" in section 8.
 - Report results as they are, including failures and skipped steps.
 
@@ -319,7 +314,7 @@ Then:
 - [ ] The language, libraries and every style or design choice have a Why of 15 words or fewer.
 - [ ] Research has sources, and states what was not verified. In side B, only if there is research.
 - [ ] No open question blocks the start.
-- [ ] LICENSE is ready before the first public push.
+- [ ] Free licenses used are stated. LICENSE exists only if a license was acquired.
 - [ ] The independent evaluation passed, Pico accepted its open serious findings, or it was skipped in a small project.
 - [ ] Pico has approved the documentation. Date: ____
 - [ ] Pico has given permission to code. Date: ____
