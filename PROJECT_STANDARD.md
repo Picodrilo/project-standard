@@ -2,7 +2,7 @@
 
 Pico's reference for every project. Claude reads it before doing any project work.
 
-**Version:** 2.0, 2026-12-28
+**Version:** 2.1, 2026-12-28
 
 **License:** MIT, https://opensource.org/license/mit. Copyright (c) 2026 Pico.
 
@@ -16,7 +16,7 @@ Pico's reference for every project. Claude reads it before doing any project wor
 - It applies to every new project, whatever its type or size. Small projects use the short version in section 4.
 - A project's own `CLAUDE.md` may add rules, but not remove these.
 - If this standard and the global `CLAUDE.md` conflict, this standard wins. For any other conflict, Claude stops and asks Pico.
-- `PROJECT_STANDARD.md` is the master. `PROJECT_STANDARD.txt` is a plain-text copy, updated at the same time.
+- `PROJECT_STANDARD.md` is the master.
 - Each version is a commit in https://github.com/Picodrilo/project-standard, where older versions can be read.
 - Only Pico approves changes to this standard.
 - A project names its starting version in its `CLAUDE.md`, and keeps it unless Pico approves updating.
