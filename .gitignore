@@ -1,0 +1,5 @@
+# Track only the project standard. Other projects in this folder have their own repositories.
+/*
+!/.gitignore
+!/PROJECT_STANDARD.md
+!/PROJECT_STANDARD.txt
